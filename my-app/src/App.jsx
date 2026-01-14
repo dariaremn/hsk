@@ -1,47 +1,96 @@
-import React, { Component } from "react";
+import React from "react";
 
-class App extends Component {
+const INITIAL_STATE = {
+  login: "",
+  email: "",
+  password: "",
+  agreed: false,
+  gender: null,
+  age: "",
+};
+
+class SignUpForm extends React.Component {
   state = {
-    good: 0,
-    neutral: 0,
-    bad: 0,
+    ...INITIAL_STATE,
   };
 
-  handleLeaveFeedback = (type) => {
-    this.setState((prev) => ({ [type]: prev[type] + 1 }));
+ 
+  handleChange = (event) => {
+    const { name, value, type, checked } = event.target;
+    this.setState({
+      [name]: type === "checkbox" ? checked : value,
+    });
+  };
+
+  handleSubmit = (event) => {
+    event.preventDefault();
+    console.log("Form data:", this.state);
+    this.setState({ ...INITIAL_STATE });
   };
 
   render() {
-    const { good, neutral, bad } = this.state;
-    const total = good + neutral + bad;
-    const positivePercentage = total === 0 ? 0 : Math.round((good / total) * 100);
+    const { login, email, password, agreed, gender, age } = this.state;
 
     return (
-      <div style={{ padding: "20px", fontFamily: "Arial" }}>
-        <h2>Залиште свій відгук</h2>
+      <form onSubmit={this.handleSubmit}>
+        <label>
+          Login
+          <input
+            type="text"
+            name="login"
+            value={login}
+            onChange={this.handleChange}
+          />
+        </label>
 
-       
-        <div style={{ marginBottom: "20px" }}>
-          <button onClick={() => this.handleLeaveFeedback("good")} style={{ marginRight: 10 }}>Good</button>
-          <button onClick={() => this.handleLeaveFeedback("neutral")} style={{ marginRight: 10 }}>Neutral</button>
-          <button onClick={() => this.handleLeaveFeedback("bad")}>Bad</button>
-        </div>
+        <label>
+          Email
+          <input
+            type="email"
+            name="email"
+            value={email}
+            onChange={this.handleChange}
+          />
+        </label>
 
-     
-        {total === 0 ? (
-          <p>Відгуків поки немає</p>
-        ) : (
-          <div>
-            <p>Good: {good}</p>
-            <p>Neutral: {neutral}</p>
-            <p>Bad: {bad}</p>
-            <p>Total: {total}</p>
-            <p>Positive feedback: {positivePercentage}%</p>
-          </div>
-        )}
-      </div>
+        <label>
+          Password
+          <input
+            type="password"
+            name="password"
+            value={password}
+            onChange={this.handleChange}
+          />
+        </label>
+
+        <label>
+          Agree to terms
+          <input
+            type="checkbox"
+            name="agreed"
+            checked={agreed}
+            onChange={this.handleChange}
+          />
+        </label>
+
+        <label>
+          Choose your age
+          <select name="age" value={age} onChange={this.handleChange}>
+            <option value="" disabled>
+              ...
+            </option>
+            <option value="18-25">18-25</option>
+            <option value="26-35">26-35</option>
+            <option value="36+">36+</option>
+          </select>
+        </label>
+
+        <button type="submit" disabled={!agreed}>
+          Sign up as {login || "user"}
+        </button>
+      </form>
     );
   }
 }
 
-export default App;
+export default SignUpForm;
