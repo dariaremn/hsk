@@ -1,14 +1,22 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-import App from './Phonebook';
+import App from './App';
 import reportWebVitals from './reportWebVitals';
+import FeedbackOptions from './FeedbackOptions';
+import Section from './Section';
+import Statistics from './Statistics';
+import Notification from './Notification';
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
 <App></App>
+<FeedbackOptions></FeedbackOptions>
+<Section></Section>
+<Statistics></Statistics>
+<Notification></Notification>
 
   </React.StrictMode>
 );
